@@ -68,7 +68,7 @@ const RETAINED: &[KnownCameraControl] = &[
 	KnownCameraControl::Saturation,
 	KnownCameraControl::Sharpness,
 	KnownCameraControl::Gamma,
-	// KnownCameraControl::WhiteBalance,
+	KnownCameraControl::WhiteBalance,
 	// KnownCameraControl::BacklightComp,
 	KnownCameraControl::Gain,
 	// KnownCameraControl::Pan,
