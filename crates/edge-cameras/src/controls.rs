@@ -80,7 +80,7 @@ const RETAINED: &[KnownCameraControl] = &[
 	KnownCameraControl::AutoExposure,
 	KnownCameraControl::ExposureAbsolute,
 	KnownCameraControl::AutoWhiteBalance,
-	KnownCameraControl::PowerLineFrequency,
+	// KnownCameraControl::PowerLineFrequency,
 	KnownCameraControl::ExposureAutoPriority,
 ];
 
