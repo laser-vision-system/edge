@@ -53,8 +53,6 @@ jobs:
         with:
           tags: |
               type=ref,event=branch
-              type=raw,value=stable,enable={{is_default_branch}}
-              type=schedule,pattern={{date 'YYYY-MM-DD'}}
 
       - uses: actions/checkout@v4.2.2
       - name: configure docker builder
@@ -65,7 +63,7 @@ jobs:
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
-          password: ${{ secrets.DOCKER_GH_AUTO_AUTH_KEY }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v4
@@ -80,4 +78,4 @@ jobs:
           platforms: linux/${{ matrix.arch }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-          github-token: ${{secrets.DOCKER_GH_AUTO_AUTH_KEY}}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
