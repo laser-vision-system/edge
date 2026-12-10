@@ -2622,6 +2622,7 @@ dependencies = [
  "api",
  "edge-core",
  "futures-util",
+ "native-tls",
  "pnet_datalink",
  "regex",
  "reqwest",

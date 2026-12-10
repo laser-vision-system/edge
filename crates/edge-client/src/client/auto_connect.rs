@@ -11,14 +11,16 @@ use edge_core::logger::logger;
 use pnet_datalink::interfaces;
 use reqwest::Client;
 use serde::de::DeserializeOwned;
+use native_tls::{
+	TlsConnectorBuilder,
+	TlsConnector 
+};
 use tokio::{
 	net::TcpStream,
 	task::JoinSet,
 };
 use tokio_tungstenite::{
-	MaybeTlsStream,
-	WebSocketStream,
-	connect_async,
+	MaybeTlsStream, WebSocketStream, connect_async, connect_async_tls_with_config, Connector
 };
 
 use crate::error::{
@@ -145,7 +147,7 @@ async fn get_websocket_url(
 				{
 					let url = response.url;
 					let new_url =
-						format!("ws://{}{}/edge_ws", url.host, url.port);
+						format!("wss://{}{}/edge_ws", url.host, url.port);
 					logger().log_info(&format!(
 						"Correct message response recived from: {new_url}"
 					));
@@ -183,11 +185,15 @@ pub async fn get_ws_stream()
 		get_websocket_url(urls).await?
 	};
 
+	let mut connection = TlsConnector::builder();
+	connection.danger_accept_invalid_certs(true); 
+	let connector = Some(Connector::NativeTls(connection.build().unwrap())); 
+
 	// let Ok((stream, _)) =
-	match connect_async(websocket_url.clone()).await {
+	match connect_async_tls_with_config(websocket_url.clone(), None, false, connector).await {
 		Ok((stream, _)) => {
 			// stream.map_err(|why|
-			// EdgeClientError::AutoConnect(why.to_string()))
+			// EdgeClientError::AutoConnect(why.to_stri ng()))
 			return Ok((stream, websocket_url));
 		},
 		Err(err) => {

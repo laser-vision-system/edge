@@ -25,6 +25,7 @@ tokio.workspace = true
 tokio-tungstenite = { version = "0.30", features = ["native-tls"] }
 tungstenite = "0.30.0"
 regex = "1.13.1"
+native-tls = "0.2.18"
 
 [lints]
 workspace = true
